@@ -1,0 +1,196 @@
+/* ==============================================================
+   GLOBAL RESET & TYPOGRAPHY
+   ============================================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { font-size: 100%; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f7fa;
+    color: #2d3748;
+    line-height: 1.6;
+}
+
+/* ==============================================================
+   LAYOUT CONTAINER
+   ============================================================== */
+.container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ==============================================================
+   HEADER
+   ============================================================== */
+.header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+    color: #fff;
+    padding: 2.5rem 0;
+    border-bottom: 4px solid #60a5fa;
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.profile-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #60a5fa;
+    flex-shrink: 0;
+}
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.header__info h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+}
+.subtitle   { font-size: 1.1rem; opacity: .9; margin-bottom: .25rem; }
+.student-id { font-size: .9rem; opacity: .8; margin-bottom: 1rem; }
+
+.nav {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+.nav a {
+    color: #c0dffc;
+    text-decoration: none;
+    font-weight: 500;
+    padding: .4rem 0;
+    transition: color .3s, border .3s;
+}
+.nav a:hover {
+    color: #fff;
+    border-bottom: 2px solid #60a5fa;
+}
+
+/* ==============================================================
+   SECTIONS
+   ============================================================== */
+.section {
+    background: #fff;
+    margin: 3rem 0;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.05);
+    border: 1px solid #e2e8f0;
+}
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e3a8a;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: .5rem;
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 60px; height: 3px;
+    background: #60a5fa;
+    border-radius: 2px;
+}
+
+/* ==============================================================
+   EDUCATION – INDIVIDUAL CARD COLOURS (same size, different hue)
+   ============================================================== */
+
+/* Base card style – shared by all three */
+.edu-card1,
+.edu-card2,
+.edu-card3 {
+    background: #f1f5f9;          /* fallback */
+    padding: 1.5rem;
+    border-radius: 28px;          /* strong curve */
+    width: 280px;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+    transition: transform .3s, box-shadow .3s;
+}
+
+/* Hover – same lift for every card */
+.edu-card1:hover,
+.edu-card2:hover,
+.edu-card3:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(30,58,138,.12);
+}
+
+/* ---------- CARD 1 (2015) ---------- */
+.edu-card1 {
+    background: linear-gradient(135deg, #e0f2fe, #bae6fd);  /* soft sky */
+    border-color: #7dd3fc;
+}
+.edu-card1 .year { color: #0369a1; }      /* deep sky */
+.edu-card1 p     { color: #0c4a6e; }
+
+/* ---------- CARD 2 (2022) ---------- */
+.edu-card2 {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);  /* soft amber */
+    border-color:  #7dd3fc;
+}
+.edu-card2 .year { color: #92400e; }      /* deep amber */
+.edu-card2 p     { color: #78350f; }
+
+/* ---------- CARD 3 (2027) ---------- */
+.edu-card3 {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);  /* soft emerald */
+    border-color: #7dd3fc;
+}
+.edu-card3 .year { color: #065f46; }      /* deep emerald */
+.edu-card3 p     { color: #064e3b; }
+.edu-card3 p strong { color: #065f46; }
+
+.education-grid {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ==============================================================
+   LISTS (hobbies / work)
+   ============================================================== */
+.list {
+    list-style: none;
+    padding-left: .5rem;
+}
+.list li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: .75rem;
+    color: #4a5568;
+}
+.list li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: #60a5fa;
+    font-weight: bold;
+}
+.list strong { color: #1e3a8a; font-weight: 600; }
+
+/* ==============================================================
+   RESPONSIVE
+   ============================================================== */
+@media (max-width: 768px) {
+    .header__inner { flex-direction: column; text-align: center; }
+    .profile-photo { width: 120px; height: 120px; }
+    .edu-card1, .edu-card2, .edu-card3 { width: 100%; max-width: 300px; }
+}
